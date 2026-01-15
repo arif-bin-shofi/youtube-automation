@@ -1,6 +1,7 @@
 import VideoProcessor from '../services/videoProcessor.js';
 import * as validators from '../utils/validators.js';
 import Video from '../models/Video.js';
+import mongoose from 'mongoose';
 
 export const videoController = {
 
@@ -635,10 +636,18 @@ export const videoController = {
   async deleteVideo(req, res) {
     try {
       const { id } = req.params;
+      let result;
 
-      const result = await Video.deleteOne({ videoId: id });
+      // Check if the ID is a valid MongoDB ObjectId
+      if (mongoose.Types.ObjectId.isValid(id)) {
+        // If it's an ObjectId, delete by _id
+        result = await Video.findByIdAndDelete(id);
+      } else {
+        // If it's not an ObjectId, assume it's a videoId (YouTube ID)
+        result = await Video.findOneAndDelete({ videoId: id });
+      }
 
-      if (result.deletedCount === 0) {
+      if (!result) {
         return res.status(404).json({
           success: false,
           message: 'Video not found'
@@ -647,7 +656,13 @@ export const videoController = {
 
       res.status(200).json({
         success: true,
-        message: 'Video deleted successfully'
+        message: 'Video deleted successfully',
+        data: {
+          deletedId: id,
+          videoId: result.videoId,
+          title: result.title,
+          channelTitle: result.channelTitle
+        }
       });
     } catch (error) {
       res.status(500).json({

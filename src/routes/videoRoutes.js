@@ -26,4 +26,6 @@ router.put('/statistics/bulk', videoController.bulkUpdateStatistics);
 
 router.get('/statistics', videoController.getStatistics);
 
+router.delete('/videos/:id', videoController.deleteVideo);
+
 export default router;

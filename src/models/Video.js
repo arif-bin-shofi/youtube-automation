@@ -1,6 +1,11 @@
 import mongoose from 'mongoose';
+const { Schema, Types } = mongoose;
 
-const videoSchema = new mongoose.Schema({
+const videoSchema = new Schema({
+  _id: {
+    type: Schema.Types.ObjectId,
+    default: () => new Types.ObjectId()
+  },
   videoId: {
     type: String,
     required: true,
@@ -15,7 +20,7 @@ const videoSchema = new mongoose.Schema({
     default: ''
   },
   thumbnails: {
-    type: mongoose.Schema.Types.Mixed,
+    type: Schema.Types.Mixed,
     required: true
   },
   channelTitle: {
@@ -26,12 +31,10 @@ const videoSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-
   channelLogo: {
-    type: String, // URL to the channel logo
-    default: ''   // or null, depending on your preference
+    type: String,
+    default: ''
   },
-
   publishedAt: {
     type: Date,
     required: true

@@ -25,7 +25,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/api/v1', videoRoutes);
 
 // Health
-app.get('/health', (req, res) => {
+app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
     message: 'Server is running',
